@@ -111,14 +111,14 @@ may execute. It is validated against the provider but is not automatically run
 by `access run`; this slice therefore makes no claim that the assumed identity
 was independently probed.
 
-Supported providers are `aws`, `github`, `gcloud`, `azure`, and `omnistrate`.
+Supported providers are `aws`, `github`, `gcloud`, `azure`, `omnistrate`, and `cloudsmith`.
 Supported capabilities are `identity-read`, `repository-read`,
 `repository-write`, `artifact-build`, `artifact-publish`, and
 `administration`. Risk tiers, from lowest to highest, are `development`,
 `build`, `production`, `publish`, and `administration`. Maximum duration is
 86,400 seconds. Identity probes are fixed names tied to their provider:
-`aws-caller`, `github-user`, `gcloud-account`, `azure-account`, and
-`omnistrate-user`.
+`aws-caller`, `github-user`, `gcloud-account`, `azure-account`,
+`omnistrate-user`, and `cloudsmith-user`.
 
 A composite manifest is intentionally policy-free:
 

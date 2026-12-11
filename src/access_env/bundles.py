@@ -44,7 +44,9 @@ COMPOSITE_FIELDS = COMMON_FIELDS | {"includes"}
 INJECTED_FILE_FIELDS = {"template", "target_env"}
 SERVICE_ACCOUNT_FIELDS = {"account", "vaults"}
 
-SUPPORTED_PROVIDERS = frozenset({"aws", "github", "gcloud", "azure", "omnistrate"})
+SUPPORTED_PROVIDERS = frozenset(
+    {"aws", "github", "gcloud", "azure", "omnistrate", "cloudsmith"}
+)
 SUPPORTED_CAPABILITIES = frozenset(
     {
         "identity-read",
@@ -61,6 +63,7 @@ SUPPORTED_PROBES = {
     "gcloud-account": "gcloud",
     "azure-account": "azure",
     "omnistrate-user": "omnistrate",
+    "cloudsmith-user": "cloudsmith",
 }
 RISK_ORDER = {
     "development": 0,

@@ -133,6 +133,22 @@ class BundleRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(BundleError, "unknown field.*risk"):
             BundleRegistry(root).load("combined")
 
+    def test_cloudsmith_provider_loads(self) -> None:
+        temporary, root = self.make_root()
+        self.addCleanup(temporary.cleanup)
+        self.write_leaf(
+            root,
+            "registry",
+            provider="cloudsmith",
+            capability="artifact-build",
+            probe="cloudsmith-user",
+        )
+
+        bundle = BundleRegistry(root).load("registry")
+
+        self.assertEqual(bundle.providers, ("cloudsmith",))
+        self.assertEqual(bundle.identity_probes, ("cloudsmith-user",))
+
     def test_rejects_unsupported_schema_version(self) -> None:
         temporary, root = self.make_root()
         self.addCleanup(temporary.cleanup)
